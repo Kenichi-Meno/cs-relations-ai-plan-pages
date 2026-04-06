@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSリレーションズ向け 生成AI新規事業プラン 改訂版②</title>
+  <style>
+    :root {
+      --bg: #f4f7fc;
+      --card: #ffffff;
+      --text: #1b1f2a;
+      --sub: #4c5670;
+      --line: #d8e0f0;
+      --accent: #2f5bea;
+      --accent2: #23a0ff;
+      --good: #1c9150;
+      --warn: #be7000;
+      --shadow: 0 8px 24px rgba(25, 42, 89, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Yu Gothic UI", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+      background:
+        radial-gradient(circle at 10% 0%, #e8f0ff 0%, transparent 32%),
+        radial-gradient(circle at 90% 0%, #e8f7ff 0%, transparent 30%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.62;
+    }
+    .wrap {
+      max-width: 1240px;
+      margin: 24px auto 56px;
+      padding: 0 18px;
+    }
+    .hero, .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+    .hero {
+      padding: 24px;
+      background: linear-gradient(135deg, #ffffff 0%, #f7fbff 100%);
+    }
+    h1, h2, h3 { margin: 0 0 10px; }
+    h1 { font-size: 30px; line-height: 1.35; }
+    h2 {
+      font-size: 20px;
+      border-left: 4px solid var(--accent);
+      padding-left: 10px;
+      margin-top: 2px;
+    }
+    h3 { font-size: 17px; }
+    p, li { color: var(--sub); }
+    ul, ol { margin: 8px 0 0 18px; }
+    .small { font-size: 12px; color: #68758e; }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    .pill {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 10px;
+      background: #f8fbff;
+      color: #405072;
+    }
+    .split {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 14px;
+      align-items: center;
+    }
+    .panel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .mini-panel {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fbfdff;
+    }
+    .mini-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #30456f;
+      margin-bottom: 8px;
+    }
+    .touch-map {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fbfdff;
+      padding: 12px;
+    }
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 14px;
+    }
+    .plan-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      background: #fff;
+    }
+    .plan-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .badge {
+      font-size: 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      padding: 2px 10px;
+      background: #f5f9ff;
+      color: #3a4c72;
+      white-space: nowrap;
+    }
+    .plan-visual {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fbfdff;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .kpi {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin: 8px 0 8px;
+    }
+    .kpi > div {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px;
+      background: #fcfdff;
+      font-size: 13px;
+      color: #506081;
+    }
+    .kpi b { color: #1f2d4d; display: block; }
+    .ok { color: var(--good); font-weight: 700; }
+    .warn { color: var(--warn); font-weight: 700; }
+    .rank-table, .risk-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #eff4ff; color: #2b3f67; }
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .phase {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      background: #fcfdff;
+      position: relative;
+    }
+    .phase::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: -1px;
+      right: -1px;
+      height: 5px;
+      border-radius: 12px 12px 0 0;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+    .phase b { display: block; color: #1f2e4f; margin-bottom: 6px; }
+    .chart-wrap {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      background: #fbfdff;
+      margin-top: 10px;
+    }
+    @media (max-width: 920px) {
+      .split { grid-template-columns: 1fr; }
+      .timeline { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .timeline { grid-template-columns: 1fr; }
+      .plan-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="split">
+        <div>
+          <h1>CSリレーションズ向け 生成AI新規事業プラン<br>改訂版②（ビジュアル強化）</h1>
+          <p>
+            提案内容（5事業案・市場規模・実行ロードマップ・メリット/デメリット）は現行版を維持し、
+            本版では「直感的に理解できる」ことを目的に、導線図・タイムライン・優先度グラフィックを追加しました。
+          </p>
+          <div class="meta">
+            <span class="pill">対象: BtoC中心（一部BtoB2C拡張可）</span>
+            <span class="pill">検証: 90日 / 拡販: 180日</span>
+            <span class="pill">版: 改訂版②</span>
+          </div>
+        </div>
+        <div class="touch-map">
+          <svg viewBox="0 0 520 250" width="100%" height="230" aria-label="タッチポイント導線図">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#2f5bea"/>
+                <stop offset="100%" stop-color="#23a0ff"/>
+              </linearGradient>
+            </defs>
+            <rect x="10" y="12" width="500" height="226" rx="14" fill="#f8fbff" stroke="#d8e0f0"/>
+            <rect x="34" y="44" width="135" height="64" rx="10" fill="#ffffff" stroke="#cdd8ef"/>
+            <text x="102" y="70" text-anchor="middle" font-size="14" fill="#2e4068">店舗接点</text>
+            <text x="102" y="90" text-anchor="middle" font-size="12" fill="#5c6c8f">販売/講座/設定</text>
+            <rect x="194" y="44" width="135" height="64" rx="10" fill="#ffffff" stroke="#cdd8ef"/>
+            <text x="261" y="70" text-anchor="middle" font-size="14" fill="#2e4068">リモート接点</text>
+            <text x="261" y="90" text-anchor="middle" font-size="12" fill="#5c6c8f">電話/LINE/面談</text>
+            <rect x="354" y="44" width="135" height="64" rx="10" fill="#ffffff" stroke="#cdd8ef"/>
+            <text x="421" y="70" text-anchor="middle" font-size="14" fill="#2e4068">既存顧客基盤</text>
+            <text x="421" y="90" text-anchor="middle" font-size="12" fill="#5c6c8f">機種変更/相談</text>
+            <rect x="120" y="150" width="280" height="64" rx="12" fill="url(#g1)"/>
+            <text x="260" y="178" text-anchor="middle" font-size="15" fill="#ffffff">生成AI新規事業（5プラン）</text>
+            <text x="260" y="198" text-anchor="middle" font-size="12" fill="#e9f2ff">短期収益 + LTV向上 + 中期拡張</text>
+            <path d="M102 108 L165 150" stroke="#7f92bb" stroke-width="2" marker-end="url(#a)"/>
+            <path d="M261 108 L261 150" stroke="#7f92bb" stroke-width="2" marker-end="url(#a)"/>
+            <path d="M421 108 L355 150" stroke="#7f92bb" stroke-width="2" marker-end="url(#a)"/>
+            <defs>
+              <marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                <path d="M0,0 L6,3 L0,6 z" fill="#7f92bb"/>
+              </marker>
+            </defs>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>1. 現状事業の理解（要点）</h2>
+      <div class="panel-grid">
+        <div class="mini-panel">
+          <div class="mini-title">通信事業本部の強み</div>
+          <p>携帯販売・契約・サポートの店頭実務があり、提案を即時マネタイズしやすい。</p>
+        </div>
+        <div class="mini-panel">
+          <div class="mini-title">来店導線の活用</div>
+          <p>機種変更や料金相談の接点に、AI支援サービスを自然に同梱できる。</p>
+        </div>
+        <div class="mini-panel">
+          <div class="mini-title">将来拡張余地</div>
+          <p>法人ソリューション領域へ展開可能で、BtoC起点からBtoB2C化しやすい。</p>
+        </div>
+      </div>
+      <p class="small">出典: <a href="https://www.cs-relations.co.jp/" target="_blank" rel="noopener noreferrer">CSリレーションズ公式サイト</a></p>
+    </section>
+
+    <section class="card">
+      <h2>2. 5つの新規事業プラン（提案内容は現行版を維持）</h2>
+      <table class="rank-table">
+        <thead>
+          <tr>
+            <th>優先</th>
+            <th>事業名</th>
+            <th>主タッチポイント</th>
+            <th>既存シナジー</th>
+            <th>立上げ難易度</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>スマホAI生活コンシェルジュ（月額サポート）</td><td>店舗 + 電話/LINE/ビデオ通話</td><td>非常に高い</td><td>低</td></tr>
+          <tr><td>2</td><td>シニア向けAIスマホ教室（定期講座）</td><td>店舗イベント + 出張 + リモート復習</td><td>高い</td><td>低〜中</td></tr>
+          <tr><td>3</td><td>AI端末設定・移行スターターパック</td><td>新規契約/機種変更の店頭即売</td><td>非常に高い</td><td>低</td></tr>
+          <tr><td>4</td><td>AI家計・料金最適化アドバイザー</td><td>店頭相談 + リモート面談</td><td>高い</td><td>中</td></tr>
+          <tr><td>5</td><td>個人事業主向け「スマホ1台AI集客」支援</td><td>店頭 + オンライン伴走</td><td>中〜高</td><td>中</td></tr>
+        </tbody>
+      </table>
+      <div class="chart-wrap">
+        <svg viewBox="0 0 980 220" width="100%" height="200" aria-label="優先度マトリクス">
+          <rect x="8" y="8" width="964" height="204" rx="12" fill="#fff" stroke="#d8e0f0"/>
+          <line x1="70" y1="170" x2="920" y2="170" stroke="#b9c7e7"/>
+          <line x1="70" y1="170" x2="70" y2="30" stroke="#b9c7e7"/>
+          <text x="925" y="176" font-size="12" fill="#5a6a8d">立上げ容易性 →</text>
+          <text x="18" y="24" font-size="12" fill="#5a6a8d">収益インパクト ↑</text>
+          <circle cx="210" cy="70" r="18" fill="#2f5bea"/><text x="210" y="75" text-anchor="middle" font-size="12" fill="#fff">1</text>
+          <circle cx="360" cy="92" r="18" fill="#23a0ff"/><text x="360" y="97" text-anchor="middle" font-size="12" fill="#fff">3</text>
+          <circle cx="430" cy="110" r="18" fill="#6b86ff"/><text x="430" y="115" text-anchor="middle" font-size="12" fill="#fff">2</text>
+          <circle cx="600" cy="126" r="18" fill="#89a5ff"/><text x="600" y="131" text-anchor="middle" font-size="12" fill="#fff">4</text>
+          <circle cx="760" cy="138" r="18" fill="#a5b9ff"/><text x="760" y="143" text-anchor="middle" font-size="12" fill="#fff">5</text>
+          <text x="195" y="52" font-size="12" fill="#2d3f67">1: コンシェルジュ</text>
+          <text x="342" y="74" font-size="12" fill="#2d3f67">3: 設定パック</text>
+          <text x="412" y="92" font-size="12" fill="#2d3f67">2: シニア教室</text>
+          <text x="582" y="108" font-size="12" fill="#2d3f67">4: 家計最適化</text>
+          <text x="742" y="120" font-size="12" fill="#2d3f67">5: AI集客支援</text>
+        </svg>
+      </div>
+    </section>
+
+    <section class="plan-grid">
+      <article class="plan-card">
+        <div class="plan-head"><h3>プラン1: スマホAI生活コンシェルジュ</h3><span class="badge">短期収益化向き</span></div>
+        <div class="plan-visual">
+          <svg viewBox="0 0 520 140" width="100%" height="120">
+            <rect x="0" y="0" width="520" height="140" fill="#f7fbff"/>
+            <rect x="32" y="30" width="84" height="90" rx="10" fill="#fff" stroke="#cfdaf1"/>
+            <rect x="42" y="44" width="64" height="56" rx="6" fill="#e9f1ff"/>
+            <circle cx="74" cy="109" r="4" fill="#9db1db"/>
+            <rect x="168" y="42" width="140" height="28" rx="8" fill="#2f5bea"/>
+            <text x="238" y="61" text-anchor="middle" font-size="12" fill="#fff">店頭相談</text>
+            <rect x="168" y="82" width="140" height="28" rx="8" fill="#23a0ff"/>
+            <text x="238" y="101" text-anchor="middle" font-size="12" fill="#fff">LINE/電話相談</text>
+            <rect x="350" y="52" width="130" height="50" rx="8" fill="#fff" stroke="#cfdaf1"/>
+            <text x="415" y="74" text-anchor="middle" font-size="12" fill="#3a4f79">月額課金</text>
+            <text x="415" y="92" text-anchor="middle" font-size="11" fill="#6a7c9e">980〜2,980円</text>
+          </svg>
+        </div>
+        <ul>
+          <li>市場規模（試算）: TAM 4,000〜6,000億円 / SAM 200〜500億円 / SOM 初年度1〜3億円</li>
+          <li>開始目安: 6〜10週</li>
+        </ul>
+        <div class="kpi"><div><b>KPI</b>加入率/継続率</div><div><b>粗利性</b>高</div></div>
+        <p class="ok">メリット: 既存オペレーションに載せやすい。</p>
+        <p class="warn">デメリット: 対応品質の標準化が必要。</p>
+      </article>
+
+      <article class="plan-card">
+        <div class="plan-head"><h3>プラン2: シニア向けAIスマホ教室</h3><span class="badge">来店増加向き</span></div>
+        <div class="plan-visual">
+          <svg viewBox="0 0 520 140" width="100%" height="120">
+            <rect width="520" height="140" fill="#f7fbff"/>
+            <rect x="34" y="34" width="190" height="80" rx="10" fill="#fff" stroke="#cfdaf1"/>
+            <rect x="48" y="48" width="78" height="52" rx="6" fill="#e9f1ff"/>
+            <rect x="134" y="48" width="74" height="52" rx="6" fill="#eef6ff"/>
+            <circle cx="286" cy="58" r="12" fill="#6b86ff"/><circle cx="312" cy="58" r="12" fill="#89a5ff"/><circle cx="338" cy="58" r="12" fill="#a5b9ff"/>
+            <text x="312" y="99" text-anchor="middle" font-size="12" fill="#3a4f79">少人数講座 + 復習配信</text>
+            <rect x="388" y="40" width="98" height="62" rx="8" fill="#fff" stroke="#cfdaf1"/>
+            <text x="437" y="67" text-anchor="middle" font-size="11" fill="#516185">家族同伴で</text>
+            <text x="437" y="84" text-anchor="middle" font-size="11" fill="#516185">再来店促進</text>
+          </svg>
+        </div>
+        <ul>
+          <li>市場規模（試算）: TAM 1,500〜3,000億円 / SAM 80〜250億円 / SOM 初年度0.5〜1.5億円</li>
+          <li>開始目安: 4〜8週</li>
+        </ul>
+        <div class="kpi"><div><b>KPI</b>参加率/紹介率</div><div><b>副次効果</b>家族契約誘発</div></div>
+        <p class="ok">メリット: 来店動機の創出に強い。</p>
+        <p class="warn">デメリット: 講師・教材品質の継続投資が必要。</p>
+      </article>
+
+      <article class="plan-card">
+        <div class="plan-head"><h3>プラン3: AI端末設定・移行スターターパック</h3><span class="badge">販売連動向き</span></div>
+        <div class="plan-visual">
+          <svg viewBox="0 0 520 140" width="100%" height="120">
+            <rect width="520" height="140" fill="#f7fbff"/>
+            <rect x="44" y="24" width="104" height="96" rx="12" fill="#fff" stroke="#cfdaf1"/>
+            <rect x="56" y="38" width="80" height="56" rx="7" fill="#eaf2ff"/>
+            <text x="96" y="108" text-anchor="middle" font-size="11" fill="#5f7091">新端末</text>
+            <path d="M170 70 L236 70" stroke="#7e91bb" stroke-width="2" marker-end="url(#m1)"/>
+            <rect x="238" y="40" width="132" height="62" rx="8" fill="#2f5bea"/>
+            <text x="304" y="65" text-anchor="middle" font-size="12" fill="#fff">AI初期設定</text>
+            <text x="304" y="84" text-anchor="middle" font-size="11" fill="#dfe8ff">導入/安全設定</text>
+            <rect x="392" y="40" width="92" height="62" rx="8" fill="#fff" stroke="#cfdaf1"/>
+            <text x="438" y="65" text-anchor="middle" font-size="11" fill="#516185">即日提供</text>
+            <text x="438" y="82" text-anchor="middle" font-size="11" fill="#516185">単価UP</text>
+            <defs><marker id="m1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#7e91bb"/></marker></defs>
+          </svg>
+        </div>
+        <ul>
+          <li>市場規模（試算）: TAM 3,000〜5,000億円 / SAM 150〜400億円 / SOM 初年度1〜2億円</li>
+          <li>開始目安: 3〜6週</li>
+        </ul>
+        <div class="kpi"><div><b>KPI</b>同時加入率</div><div><b>運用負荷</b>低〜中</div></div>
+        <p class="ok">メリット: 既存販売フローで即時売上化可能。</p>
+        <p class="warn">デメリット: 価格競争に巻き込まれやすい。</p>
+      </article>
+
+      <article class="plan-card">
+        <div class="plan-head"><h3>プラン4: AI家計・料金最適化アドバイザー</h3><span class="badge">継続契約向き</span></div>
+        <div class="plan-visual">
+          <svg viewBox="0 0 520 140" width="100%" height="120">
+            <rect width="520" height="140" fill="#f7fbff"/>
+            <rect x="42" y="30" width="190" height="80" rx="10" fill="#fff" stroke="#cfdaf1"/>
+            <polyline points="60,92 95,82 120,86 150,68 185,62 214,50" fill="none" stroke="#2f5bea" stroke-width="3"/>
+            <line x1="60" y1="98" x2="214" y2="98" stroke="#d2dbef"/>
+            <line x1="60" y1="98" x2="60" y2="44" stroke="#d2dbef"/>
+            <rect x="258" y="34" width="112" height="34" rx="8" fill="#23a0ff"/>
+            <text x="314" y="56" text-anchor="middle" font-size="12" fill="#fff">通信費最適化</text>
+            <rect x="258" y="76" width="112" height="34" rx="8" fill="#2f5bea"/>
+            <text x="314" y="98" text-anchor="middle" font-size="12" fill="#fff">サブスク整理</text>
+            <rect x="390" y="40" width="96" height="62" rx="8" fill="#fff" stroke="#cfdaf1"/>
+            <text x="438" y="66" text-anchor="middle" font-size="11" fill="#516185">成果見える化</text>
+            <text x="438" y="84" text-anchor="middle" font-size="11" fill="#516185">継続率向上</text>
+          </svg>
+        </div>
+        <ul>
+          <li>市場規模（試算）: TAM 2,000〜4,000億円 / SAM 120〜300億円 / SOM 初年度0.8〜2億円</li>
+          <li>開始目安: 8〜12週</li>
+        </ul>
+        <div class="kpi"><div><b>KPI</b>成約率/継続率</div><div><b>注意点</b>個人情報管理</div></div>
+        <p class="ok">メリット: 節約成果が伝わりやすい。</p>
+        <p class="warn">デメリット: 説明責任と運用設計が重い。</p>
+      </article>
+
+      <article class="plan-card">
+        <div class="plan-head"><h3>プラン5: 個人事業主向け「スマホ1台AI集客」支援</h3><span class="badge">中期拡張向き</span></div>
+        <div class="plan-visual">
+          <svg viewBox="0 0 520 140" width="100%" height="120">
+            <rect width="520" height="140" fill="#f7fbff"/>
+            <rect x="34" y="28" width="94" height="84" rx="10" fill="#fff" stroke="#cfdaf1"/>
+            <rect x="46" y="40" width="70" height="54" rx="6" fill="#e9f1ff"/>
+            <text x="81" y="106" text-anchor="middle" font-size="11" fill="#5f7091">スマホ運用</text>
+            <rect x="156" y="34" width="110" height="30" rx="8" fill="#2f5bea"/><text x="211" y="54" text-anchor="middle" font-size="11" fill="#fff">SNS投稿文</text>
+            <rect x="156" y="74" width="110" height="30" rx="8" fill="#23a0ff"/><text x="211" y="94" text-anchor="middle" font-size="11" fill="#fff">広告/接客文</text>
+            <path d="M272 69 L342 69" stroke="#7e91bb" stroke-width="2" marker-end="url(#m2)"/>
+            <rect x="346" y="36" width="140" height="66" rx="9" fill="#fff" stroke="#cfdaf1"/>
+            <text x="416" y="60" text-anchor="middle" font-size="11" fill="#526289">来店・問合せ増</text>
+            <text x="416" y="78" text-anchor="middle" font-size="11" fill="#526289">法人領域へ接続</text>
+            <defs><marker id="m2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#7e91bb"/></marker></defs>
+          </svg>
+        </div>
+        <ul>
+          <li>市場規模（試算）: TAM 5,000〜9,000億円 / SAM 300〜800億円 / SOM 初年度1〜3億円</li>
+          <li>開始目安: 10〜16週</li>
+        </ul>
+        <div class="kpi"><div><b>KPI</b>導入社数/解約率</div><div><b>拡張性</b>BtoB2C接続可</div></div>
+        <p class="ok">メリット: 中期の成長軸として強い。</p>
+        <p class="warn">デメリット: 成果期待値の調整が必要。</p>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>3. 実行スケジュール（推奨: 180日）</h2>
+      <div class="timeline">
+        <div class="phase">
+          <b>0〜30日</b>
+          <ul>
+            <li>顧客定義・料金設計</li>
+            <li>店頭トーク/説明資料整備</li>
+            <li>PoC要件策定</li>
+          </ul>
+        </div>
+        <div class="phase">
+          <b>31〜60日</b>
+          <ul>
+            <li>2店舗でPoC開始（1+3優先）</li>
+            <li>スタッフ研修</li>
+            <li>KPI計測開始</li>
+          </ul>
+        </div>
+        <div class="phase">
+          <b>61〜90日</b>
+          <ul>
+            <li>PoC評価 / 単価調整</li>
+            <li>失注理由の型化</li>
+            <li>Go/No-Go判定</li>
+          </ul>
+        </div>
+        <div class="phase">
+          <b>91〜180日</b>
+          <ul>
+            <li>店舗拡大・リモート運用化</li>
+            <li>2/4/5を段階導入</li>
+            <li>年間売上計画へ接続</li>
+          </ul>
+        </div>
+      </div>
+      <p class="small">推奨順: まず「プラン1 + プラン3」で早期収益化し、顧客データを得てから「2/4/5」を拡張。</p>
+    </section>
+
+    <section class="card">
+      <h2>4. 全体メリット / リスク整理</h2>
+      <table class="risk-table">
+        <thead>
+          <tr><th>観点</th><th>期待効果</th><th>主なリスク</th><th>対策</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>売上</td><td>継続課金を追加し収益安定化</td><td>初期加入率が伸びない</td><td>同時提案率KPI化、単価ABテスト</td></tr>
+          <tr><td>LTV</td><td>相談接点増で解約率低下</td><td>対応品質のばらつき</td><td>FAQ標準化、評価シート運用</td></tr>
+          <tr><td>ブランド</td><td>AI対応企業として認知形成</td><td>過剰期待を生む表現</td><td>期待値管理と提供範囲の明示</td></tr>
+          <tr><td>運用</td><td>店舗×リモートのハイブリッド化</td><td>人時コスト増</td><td>予約制・テンプレ回答・対応分業</td></tr>
+          <tr><td>法務/情報管理</td><td>信頼獲得</td><td>データ取扱リスク</td><td>同意取得、権限管理、監査ログ</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>5. 最初の意思決定（提案）</h2>
+      <ol>
+        <li><b>即実行（今月）</b>: プラン1とプラン3を2店舗で同時PoC。</li>
+        <li><b>翌月</b>: プラン2を隔週開催し、来店導線を追加。</li>
+        <li><b>四半期内</b>: プラン4を限定導入し継続率を検証。</li>
+        <li><b>半年以内</b>: プラン5を開始し中期成長軸へ。</li>
+      </ol>
+      <p class="small">市場規模は事業企画用の概算。投資判断時は商圏・店舗数・顧客母数で再計算してください。</p>
+    </section>
+  </div>
+</body>
+</html>
